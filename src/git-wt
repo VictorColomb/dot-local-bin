@@ -75,6 +75,17 @@ delete_worktree() {
 	fi
 }
 
+# Copy gitignored files matching .worktreeinclude (gitignore syntax) from the main repo
+copy_worktreeinclude() {
+	[[ -f "$main_repo_root_path/.worktreeinclude" ]] || return 0
+	(
+		cd "$main_repo_root_path"
+		git ls-files -z -o -i --exclude-from=.worktreeinclude \
+			| git check-ignore -z --stdin \
+			| xargs -0 -r cp --parents -t "$1"
+	) || echo "[!] Failed to copy .worktreeinclude files." >&2
+}
+
 create_worktree() {
 	# List branches from the main repository context
 	local branch_choice=$(git --git-dir="$common_git_dir" --work-tree="$main_repo_root_path" \
@@ -83,7 +94,13 @@ create_worktree() {
 
 	if [[ -n "$branch_choice" ]]; then
 		# Run git worktree add from the main repo context for consistency
-		if git --git-dir="$common_git_dir" --work-tree="$main_repo_root_path" worktree add "$1" "$branch_choice"; then
+		local add_args=()
+		if git worktree list --porcelain | grep -qxF "branch refs/heads/$branch_choice"; then
+			echo "[!] Branch '$branch_choice' is already checked out in another worktree, using a detached HEAD." >&2
+			add_args=(--detach)
+		fi
+		if git --git-dir="$common_git_dir" --work-tree="$main_repo_root_path" worktree add "${add_args[@]}" "$1" "$branch_choice"; then
+			copy_worktreeinclude "$1"
 			open_ide "$1"
 		else
 			echo "[!] 'git worktree add' command failed." >&2
@@ -113,8 +130,8 @@ process_worktree() {
 	fi
 }
 
-# Match an existing worktree by full path, last path component or sibling short name
-# (<repo>.<name>); fail if ambiguous, else default to a new sibling path
+# Match an existing worktree by full path, last path component or short name
+# (~/Documents/worktrees/<repo>/<name>); fail if ambiguous, else default to a new path there
 resolve_worktree() {
 	local p matches=()
 	while read -r p; do
@@ -160,7 +177,7 @@ fi
 main_repo_root_path=$(dirname "$common_git_dir")
 repo_name=$(basename "$main_repo_root_path")
 parent_dir=$(dirname "$main_repo_root_path")
-worktree_base_dir="${parent_dir}/${repo_name}."
+worktree_base_dir="${HOME}/Documents/worktrees/${repo_name}/"
 
 if git --git-dir="$common_git_dir" --work-tree="$main_repo_root_path" show-ref --verify --quiet refs/heads/main; then
 	main_branch="main"
