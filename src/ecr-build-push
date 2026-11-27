@@ -8,13 +8,13 @@
 ##
 ## Required options:
 ##	-r|--repo [repo], TT__ECR_REPO: Set the ECR repository
-##	-c|--cluster [cluster], TT__ECS_CLUSTER: Set the ECS cluster
-##	-d|--task-definition [definition], TT__ECS_TASK_DEFINITION: Set the ECS task definition
 ##
 ## Optional options:
 ##	-h|--help: Display this help message
 ##	-o|--overwrite, TT__OVERWRITE: Overwrite ECR image tag
-##	-s|--service [service], TT__ECS_SERVICE: Set the ECS service
+##	-c|--cluster [cluster], TT__ECS_CLUSTER: Set the ECS cluster (required with --task-definition)
+##	-d|--task-definition [definition], TT__ECS_TASK_DEFINITION: Set the ECS task definition to update
+##	-s|--service [service], TT__ECS_SERVICE: Set the ECS service to update (requires --task-definition)
 ##	-p|--platform [platform], TT__PLATFORM: ECS service platform [default: linux/arm64]
 
 set -euo pipefail
@@ -31,7 +31,9 @@ RESET="\033[0m"
 
 # === Parameters ===
 
+TT__ECS_CLUSTER="${TT__ECS_CLUSTER-}"
 TT__ECS_SERVICE="${TT__ECS_SERVICE-}"
+TT__ECS_TASK_DEFINITION="${TT__ECS_TASK_DEFINITION-}"
 TT__OVERWRITE="${TT__OVERWRITE:-false}"
 TT__PLATFORM="${TT__PLATFORM:-linux/arm64}"
 
@@ -64,8 +66,8 @@ esac; shift; done
 [[ "$1" == '--' ]] && shift
 
 [[ -z "$TT__ECR_REPO" ]] && echo "[!] TT__ECR_REPO, -r, or --repo is not set" >&2 && usage && exit 1
-[[ -z "$TT__ECS_CLUSTER" ]] && echo "[!] TT__ECS_CLUSTER, -c, or --cluster is not set" >&2 && usage && exit 1
-[[ -z "$TT__ECS_TASK_DEFINITION" ]] && echo "[!] TT__ECS_TASK_DEFINITION, -d, or --task-definition is not set" >&2 && usage && exit 1
+[[ -n "$TT__ECS_TASK_DEFINITION" && -z "$TT__ECS_CLUSTER" ]] && echo "[!] TT__ECS_CLUSTER, -c, or --cluster is required with a task definition" >&2 && usage && exit 1
+[[ -n "$TT__ECS_SERVICE" && -z "$TT__ECS_TASK_DEFINITION" ]] && echo "[!] TT__ECS_SERVICE, -s, or --service requires a task definition (-d)" >&2 && usage && exit 1
 set -u
 
 
@@ -90,6 +92,11 @@ fi
 
 
 # === Update ECS Task Definition ===
+
+if [[ -z "$TT__ECS_TASK_DEFINITION" ]]; then
+	echo -e "${GREEN}All done!${RESET}"
+	exit 0
+fi
 
 echo -e "${GREEN}Updating ECS Task Definition...${RESET}"
 
