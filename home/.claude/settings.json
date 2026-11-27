@@ -1,0 +1,250 @@
+{
+  "attribution": {
+    "commit": "",
+    "pr": "",
+    "sessionUrl": false
+  },
+  "permissions": {
+    "allow": [
+      "Bash(aws sts get-caller-identity)",
+      "Bash(cargo --version)",
+      "Bash(coderabbit --version)",
+      "Bash(coderabbit auth status)",
+      "Bash(coderabbit review *)",
+      "Bash(gh --version)",
+      "Bash(gh api orgs/*/teams *)",
+      "Bash(gh api repos/*/actions/jobs/*)",
+      "Bash(gh api repos/*/commits/*/check-runs)",
+      "Bash(gh api repos/*/pulls/*/comments/*)",
+      "Bash(gh api repos/*/pulls/*/reviews/*)",
+      "Bash(gh api user *)",
+      "Bash(gh auth status)",
+      "Bash(gh extension list *)",
+      "Bash(gh issue list *)",
+      "Bash(gh issue view *)",
+      "Bash(gh pr checkout *)",
+      "Bash(gh pr checks *)",
+      "Bash(gh pr create --draft *)",
+      "Bash(gh pr create * --draft *)",
+      "Bash(gh pr diff *)",
+      "Bash(gh pr list *)",
+      "Bash(gh pr update-branch *)",
+      "Bash(gh pr view *)",
+      "Bash(gh repo view *)",
+      "Bash(gh run list *)",
+      "Bash(gh run rerun *)",
+      "Bash(gh run view *)",
+      "Bash(gh stack --version)",
+      "Bash(gh stack checkout *)",
+      "Bash(gh stack add *)",
+      "Bash(gh stack bottom)",
+      "Bash(gh stack down)",
+      "Bash(gh stack init *)",
+      "Bash(gh stack link *)",
+      "Bash(gh stack push *)",
+      "Bash(gh stack rebase *)",
+      "Bash(gh stack submit *)",
+      "Bash(gh stack sync *)",
+      "Bash(gh stack top)",
+      "Bash(gh stack up)",
+      "Bash(gh stack unstack --help)",
+      "Bash(gh stack unstack * --local)",
+      "Bash(gh stack unstack --local)",
+      "Bash(gh stack unstack --local *)",
+      "Bash(gh stack view *)",
+      "Bash(git add *)",
+      "Bash(git branch --show-current)",
+      "Bash(git branch -m *)",
+      "Bash(git check-ignore *)",
+      "Bash(git checkout *)",
+      "Bash(git commit *)",
+      "Bash(git config remote.pushDefault *)",
+      "Bash(git config rerere.enabled *)",
+      "Bash(git diff *)",
+      "Bash(git branch *)",
+      "Bash(git check-ignore *)",
+      "Bash(git fetch *)",
+      "Bash(git grep *)",
+      "Bash(git log *)",
+      "Bash(git ls-remote *)",
+      "Bash(git pull)",
+      "Bash(git pull --ff-only)",
+      "Bash(git push *)",
+      "Bash(git merge *)",
+      "Bash(git mkdir *)",
+      "Bash(git mv *)",
+      "Bash(git rebase *)",
+      "Bash(git reset *)",
+      "Bash(git rev-list *)",
+      "Bash(git rev-parse *)",
+      "Bash(git rm *)",
+      "Bash(git show *)",
+      "Bash(git stash *)",
+      "Bash(git status *)",
+      "Bash(git worktree list)",
+      "Bash(npm ci *)",
+      "Bash(npx tsc *)",
+      "Bash(pip index *)",
+      "Bash(pnpm install)",
+      "Bash(poetry --version)",
+      "Bash(poetry add *)",
+      "Bash(poetry check)",
+      "Bash(poetry env info *)",
+      "Bash(poetry install *)",
+      "Bash(poetry lock *)",
+      "Bash(poetry run alembic *)",
+      "Bash(poetry run ruff *)",
+      "Bash(poetry run mypy *)",
+      "Bash(poetry run pytest *)",
+      "Bash(poetry show *)",
+      "Bash(poetry sync *)",
+      "Bash(poetry update *)",
+      "Bash(pre-commit run *)",
+      "Bash(rustc --version)",
+      "Bash(rustup show)",
+      "Bash(terragrunt --help)",
+      "Bash(terragrunt hcl format *)",
+      "Bash(terragrunt plan *)",
+      "Bash(uv run mypy *)",
+      "Bash(uv run ruff *)",
+      "Bash(uv sync *)",
+      "mcp__55003205-30b2-48be-81b1-53a9f87e80f0__get_document",
+      "mcp__55003205-30b2-48be-81b1-53a9f87e80f0__get_issue",
+      "mcp__55003205-30b2-48be-81b1-53a9f87e80f0__get_project",
+      "mcp__55003205-30b2-48be-81b1-53a9f87e80f0__get_team",
+      "mcp__55003205-30b2-48be-81b1-53a9f87e80f0__get_user",
+      "mcp__55003205-30b2-48be-81b1-53a9f87e80f0__list_comments",
+      "mcp__55003205-30b2-48be-81b1-53a9f87e80f0__list_issue_labels",
+      "mcp__55003205-30b2-48be-81b1-53a9f87e80f0__list_issue_statuses",
+      "mcp__55003205-30b2-48be-81b1-53a9f87e80f0__list_issues",
+      "mcp__55003205-30b2-48be-81b1-53a9f87e80f0__list_projects",
+      "mcp__55003205-30b2-48be-81b1-53a9f87e80f0__list_teams",
+      "mcp__55003205-30b2-48be-81b1-53a9f87e80f0__list_users",
+      "mcp__55003205-30b2-48be-81b1-53a9f87e80f0__save_comment",
+      "mcp__55003205-30b2-48be-81b1-53a9f87e80f0__save_document",
+      "mcp__55003205-30b2-48be-81b1-53a9f87e80f0__save_issue",
+      "mcp__55003205-30b2-48be-81b1-53a9f87e80f0__whoami",
+      "mcp__claude_ai_Linear__get_document",
+      "mcp__claude_ai_Linear__get_issue",
+      "mcp__claude_ai_Linear__get_project",
+      "mcp__claude_ai_Linear__get_team",
+      "mcp__claude_ai_Linear__get_user",
+      "mcp__claude_ai_Linear__list_comments",
+      "mcp__claude_ai_Linear__list_issue_labels",
+      "mcp__claude_ai_Linear__list_issue_statuses",
+      "mcp__claude_ai_Linear__list_issues",
+      "mcp__claude_ai_Linear__list_projects",
+      "mcp__claude_ai_Linear__list_teams",
+      "mcp__claude_ai_Linear__list_users",
+      "mcp__claude_ai_Linear__save_comment",
+      "mcp__claude_ai_Linear__save_document",
+      "mcp__claude_ai_Linear__save_issue",
+      "mcp__claude_ai_Linear__whoami",
+      "mcp__edcc5868-53fc-4235-aef1-366986551662__notion-fetch",
+      "mcp__claude_ai_Notion__notion-fetch",
+      "mcp__15a19f4e-619d-4ce5-992e-77bf1e751a04__find_organizations",
+      "mcp__15a19f4e-619d-4ce5-992e-77bf1e751a04__find_projects",
+      "mcp__15a19f4e-619d-4ce5-992e-77bf1e751a04__search_events",
+      "mcp__15a19f4e-619d-4ce5-992e-77bf1e751a04__search_issues",
+      "mcp__claude_ai_Sentry__find_organizations",
+      "mcp__claude_ai_Sentry__find_projects",
+      "mcp__claude_ai_Sentry__get_sentry_resource",
+      "mcp__claude_ai_Sentry__search_events",
+      "mcp__claude_ai_Sentry__search_issues",
+      "Read(/home/vcolomb/.cargo)",
+      "Read(~/.cargo)",
+      "Skill(cr-autofix)",
+      "Skill(dependabot-pr)",
+      "WebFetch(domain:docs.aws.amazon.com)",
+      "WebFetch(domain:docs.github.com)",
+      "WebFetch(domain:docs.typesafe.ai)"
+    ],
+    "ask": [
+      "Bash(gh api* --method POST*)",
+      "Bash(gh api* --method PATCH*)",
+      "Bash(gh api* --method PUT*)",
+      "Bash(gh api* --method DELETE*)",
+      "Bash(gh api* -X POST*)",
+      "Bash(gh api* -X PATCH*)",
+      "Bash(gh api* -X PUT*)",
+      "Bash(gh api* -X DELETE*)",
+      "Bash(terragrunt* apply*)"
+    ],
+    "defaultMode": "acceptEdits"
+  },
+  "env": {
+    "CLAUDE_CODE_WORKFLOW_MAX_CONCURRENT_AGENTS": 3
+  },
+  "model": "sonnet",
+  "hooks": {
+    "WorktreeCreate": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ~/.claude/hooks/worktree-create.sh"
+          }
+        ]
+      }
+    ],
+    "WorktreeRemove": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ~/.claude/hooks/worktree-remove.sh"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ~/.claude/hooks/git-branch-guard.py"
+          }
+        ]
+      }
+    ]
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "bash ~/.claude/statusline-command.sh"
+  },
+  "enabledPlugins": {
+    "ponytail@ponytail": true,
+    "typesafe@typesafe-ai": false,
+    "cowork-plugin-management@synced": false,
+    "telemetry@builtin": false,
+    "claude-security@claude-plugins-official": true
+  },
+  "extraKnownMarketplaces": {
+    "ponytail": {
+      "source": {
+        "source": "git",
+        "url": "https://github.com/DietrichGebert/ponytail.git"
+      }
+    },
+    "typesafe-ai": {
+      "source": {
+        "source": "github",
+        "repo": "typesafe-ai/skills"
+      }
+    }
+  },
+  "effortLevel": "high",
+  "awaySummaryEnabled": false,
+  "pluginConfigs": {
+    "claude-security@claude-plugins-official": {
+      "options": {
+        "live_view": true
+      }
+    }
+  },
+  "tui": "fullscreen",
+  "agentPushNotifEnabled": true,
+  "skipAutoPermissionPrompt": true,
+  "skipWorkflowUsageWarning": true
+}
