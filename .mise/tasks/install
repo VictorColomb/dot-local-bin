@@ -1,38 +1,45 @@
 #!/usr/bin/env bash
-#MISE description="Install executables in ~/.local/bin"
+#MISE description="Symlink files from home/ into $HOME"
 #MISE alias="i"
-#USAGE flag "-l --symlink" help="Create symlinks instead of copying"
-#USAGE arg "[name]" var=#true help="Executable(s) to install (default: all)"
+#USAGE flag "-f --force" help="Replace existing files that are not already linked to the repo"
+#USAGE arg "[path]" var=#true help="Path(s) relative to home/, file or directory (default: everything)"
 
 set -euo pipefail
 
-DEST="$HOME/.local/bin"
-SRC="$(git rev-parse --show-toplevel)/src"
+SRC="$(git rev-parse --show-toplevel)/home"
 
-if [[ -n "${usage_name:-}" ]]; then
-  eval "files=($usage_name)"
+if [[ -n "${usage_path:-}" ]]; then
+  eval "paths=($usage_path)"
 else
-  mapfile -t files < <(ls "$SRC")
+  paths=(.)
 fi
 
-mkdir -p "$DEST"
-
-for name in "${files[@]}"; do
-  src="$SRC/$name"
-  dest="$DEST/$name"
-
-  if [[ ! -e "$src" ]]; then
-    echo "error: '$name' not found in $SRC" >&2
+for p in "${paths[@]}"; do
+  if [[ ! -e "$SRC/$p" ]]; then
+    echo "error: '$p' not found in $SRC" >&2
     exit 1
   fi
+done
 
-  rm -f "$dest"
+# Link files one by one (never whole dirs) so tool-managed siblings stay untouched.
+for p in "${paths[@]}"; do
+  while IFS= read -r -d '' src; do
+    rel="${src#"$SRC"/}"
+    dest="$HOME/$rel"
 
-  if [[ "${usage_symlink:-false}" == "true" ]]; then
+    if [[ -L "$dest" && "$(readlink "$dest")" == "$src" ]]; then
+      echo "ok        $rel"
+      continue
+    fi
+
+    if [[ ( -e "$dest" || -L "$dest" ) && "${usage_force:-false}" != "true" ]]; then
+      echo "error: $dest exists, use --force to replace it" >&2
+      exit 1
+    fi
+
+    mkdir -p "$(dirname "$dest")"
+    rm -f "$dest"
     ln -s "$src" "$dest"
-    echo "symlinked $name"
-  else
-    cp "$src" "$dest"
-    echo "installed $name"
-  fi
+    echo "symlinked $rel"
+  done < <(find "$SRC/$p" -type f -print0)
 done

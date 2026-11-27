@@ -1,20 +1,20 @@
 # AGENTS.md
 
-This is a flat collection of standalone quality-of-life executables in `src/`, installed into `~/.local/bin`. No build, no test suite, no package. Each file in `src/` is self-contained and independently runnable — there is no shared library, and scripts never source or import each other.
+This repo holds dotfiles under `home/`, which mirrors `$HOME`: every file is symlinked to the same relative path in `~`. `home/.local/bin/` is a flat collection of standalone quality-of-life executables; `home/.claude/` holds Claude Code settings, statusline and hooks, kept verbatim as they are in `~/.claude` (the script conventions below apply only to `.local/bin`). No build, no test suite, no package. Each file in `home/.local/bin/` is self-contained and independently runnable — there is no shared library, and scripts never source or import each other.
 
 `README.md` holds a one-line summary per executable. Adding or removing a script means updating that table.
 
 ## Commands
 
 ```bash
-mise run install                    # copy all of src/ into ~/.local/bin
-mise run install --symlink          # symlink instead (for local iteration)
-mise run install <name> [<name>...] # just these
+mise run install                    # symlink everything under home/ into ~
+mise run install <path> [<path>...] # just these, relative to home/ (file or dir)
+mise run install --force            # replace existing non-linked files
 ```
 
-Run a script directly from `src/` to test it: `./src/pdf-watermark --help`. Python scripts resolve their own dependencies through `uv` on first run.
+Install symlinks per file, never whole directories, and refuses to overwrite without `--force`. Run a script directly to test it: `./home/.local/bin/pdf-watermark --help`. Python scripts resolve their own dependencies through `uv` on first run.
 
-## Script conventions
+## Script conventions (`home/.local/bin`)
 
 Two flavors, both marked executable (`chmod +x`) and both starting with `# -*- coding: utf-8 -*-` plus the author/copyright pair.
 
@@ -31,4 +31,4 @@ Distinct exit codes carry meaning (e.g. `ecs-tail`: 1 bad args, 2 timeout, 3 con
 
 ## Commit style
 
-`type(scope): Subject` where scope is the executable name, e.g. `feat(pdf-watermark): New executable`, `fix(git-amend): Stash to allow rebasing`. Repo-wide changes drop the scope.
+`type(scope): Subject` where scope is the executable name (or `claude` for `home/.claude`), e.g. `feat(pdf-watermark): New executable`, `fix(git-amend): Stash to allow rebasing`. Repo-wide changes drop the scope.

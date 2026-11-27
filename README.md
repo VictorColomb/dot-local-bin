@@ -1,7 +1,16 @@
-# ~/.local/bin
+# dotfiles
 
-This repository contains a number of quality-of-life executables, that one can
-easily install by moving them into / symlink them from `~/.local/bin`.
+Personal dotfiles and quality-of-life executables. The `home/` directory mirrors
+`$HOME`: each file under it is symlinked to the same relative path in `~`.
+
+## 📁 Layout
+
+- `home/.local/bin/`: executables, listed below
+- `home/.claude/`: Claude Code `settings.json`, `statusline-command.sh` and the
+  `hooks/` it references (`worktree-create.sh`, `worktree-remove.sh`,
+  `git-branch-guard.py`)
+
+## 🔧 Executables (`~/.local/bin`)
 
 | Executable | Summary |
 | --- | --- |
@@ -25,42 +34,30 @@ easily install by moving them into / symlink them from `~/.local/bin`.
 - Install [mise]
 - Install [uv]
 
-### Using [mise] (recommended)
-
 ```shell
-mise run install
-
-# Or, using symlink instead of copy
-mise run install --symlink
-
-# Just the one executable
-mise run install <executable-name>
+mise run install                           # everything under home/
+mise run install .claude                   # a directory
+mise run install .local/bin/git-wt         # a single file
+mise run install --force                   # replace existing files in ~
 ```
 
-### Manually
-
-```shell
-for file in src/*; do \
-  cp -f "$file" "$HOME/.local/bin/$(basename "$file")"; done
-
-# Or, symlink
-for file in src/*; do \
-  ln -sf "$(realpath "$file")" "$HOME/.local/bin/$(basename "$file")"; done
-```
+Files are symlinked one by one, so unrelated files already in `~/.claude/hooks`
+etc. are left alone. Without `--force`, install refuses to replace an existing
+file that isn't already linked to this repo.
 
 ## 🏗️ Development
 
 ### New executable
 
-Create a new file in `src/`, add a shebang at the top of it and make it executable.
+Create a new file in `home/.local/bin/`, add a shebang at the top of it and make it executable.
 
 ```shell
-cat >src/my-new-executable <<EOF
+cat >home/.local/bin/my-new-executable <<EOF
 #!/usr/bin/env bash
 EOF
 
-chmod +x src/my-new-executable
-git add src/my-new-executable
+chmod +x home/.local/bin/my-new-executable
+git add home/.local/bin/my-new-executable
 ```
 
 [mise]: https://mise.jdx.dev
