@@ -1,0 +1,72 @@
+#!/usr/bin/env bash
+# -*- coding: utf-8 -*-
+#
+# Author: Victor Colomb <victor@tarmactechnologies.com>
+# Copyright (c) 2026 Tarmac Technologies
+
+## Usage: gh-diff-pr [options] <pr-number>
+##
+## Options:
+##	-h|--help: Display this help message and exit
+##
+## Exit codes: 1 bad arguments, 2 PR not reviewed by you yet
+
+set -euo pipefail
+IFS=$'\n\t'
+
+usage() {
+	[ "$*" ] && echo "$*" && echo
+	sed -n '/^##/,/^$/s/^## \{0,1\}//p' "$0"
+} 2>/dev/null
+
+
+# === Parameters ===
+
+set +u
+while [[ "$1" =~ ^- && ! "$1" == "--" ]]; do case $1 in
+	-h | --help)
+		usage "Show what changed in a GitHub PR since your last review, as a git range-diff against the PR's base branch" 2>&1
+		exit 0
+		;;
+	*)
+		usage "[!] Unknown option: $1" >&2
+		exit 1
+esac; shift; done
+[[ "$1" == '--' ]] && shift
+PR_NUMBER="${1:-}"
+set -u
+
+if [[ -z "$PR_NUMBER" ]]; then
+	usage "[!] Missing PR number" >&2
+	exit 1
+fi
+
+
+# === Resolve References ===
+
+MY_USER_ID=$(gh api "/user" -q '.id')
+IFS=' ' read -r PR_HEAD_SHA PR_BASE < <(gh api "/repos/{owner}/{repo}/pulls/$PR_NUMBER" \
+	-q '.head.sha + " " + .base.ref')
+PR_LAST_REVIEW_SHA=$(gh api "/repos/{owner}/{repo}/pulls/$PR_NUMBER/reviews" \
+	-q "map(select(.user.id == $MY_USER_ID) | .commit_id)[-1]")
+
+if [[ -z "$PR_LAST_REVIEW_SHA" || "$PR_LAST_REVIEW_SHA" == "null" ]]; then
+	echo "[!] You haven't reviewed PR #$PR_NUMBER yet" >&2
+	exit 2
+fi
+
+
+# === Fetch Commits ===
+
+# Fetch the commits we want to compare, unless we already have them
+if \
+	[[ $(git cat-file -t "$PR_LAST_REVIEW_SHA" 2>/dev/null || echo none) != commit ]] ||
+	[[ $(git cat-file -t "$PR_HEAD_SHA" 2>/dev/null || echo none) != commit ]]
+then
+	git fetch origin "$PR_LAST_REVIEW_SHA" "$PR_HEAD_SHA"
+fi
+
+
+# === Compare ===
+
+git range-diff "origin/$PR_BASE" "$PR_LAST_REVIEW_SHA" "$PR_HEAD_SHA"
